@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couple Readiness Guide — Emerge with Maya</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:       #B68681;
+    --rose-light: #F5EDEC;
+    --rose-dark:  #8C5E59;
+    --teal:       #4B737B;
+    --teal-light: #E6EEF0;
+    --teal-dark:  #2F5059;
+    --charcoal:   #333333;
+    --gray-mid:   #6B6B6B;
+    --gray-light: #F7F4F3;
+    --white:      #FFFFFF;
+    --border:     #DDD5D4;
+  }
+
+  html, body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-light);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--rose); width: 0%;
+    transition: width 0.4s ease; z-index: 100;
+  }
+
+  /* ── SCREEN SHELL ── */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 24px 32px;
+    animation: fadeIn 0.35s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── COVER ── */
+  #screen-cover .card { text-align: center; }
+  .brand-dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--rose-dark);
+  }
+  .cover-eyebrow {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gray-mid); margin-bottom: 10px;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 400; line-height: 1.3;
+    color: var(--charcoal); margin-bottom: 12px;
+  }
+  .cover-sub {
+    font-size: 14px; color: var(--gray-mid); line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .pull-quote {
+    background: var(--rose-light);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-style: italic;
+    color: var(--rose-dark); line-height: 1.6;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light); border-radius: 20px;
+    padding: 4px 12px 4px 6px;
+    margin-bottom: 16px;
+  }
+  .badge-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--teal); color: var(--white);
+    font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge-label { font-size: 12px; color: var(--teal-dark); font-weight: 500; }
+
+  /* ── QUESTION SCREEN ── */
+  .q-counter {
+    font-size: 11px; color: var(--gray-mid);
+    letter-spacing: 0.08em; margin-bottom: 20px;
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 400; line-height: 1.4;
+    color: var(--charcoal); margin-bottom: 20px;
+  }
+  .q-hint {
+    font-size: 13px; color: var(--gray-mid); line-height: 1.6;
+    margin-bottom: 24px; font-style: italic;
+  }
+
+  textarea {
+    width: 100%; min-height: 130px;
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--charcoal);
+    line-height: 1.6; resize: vertical;
+    background: var(--gray-light);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  textarea:focus { border-color: var(--teal); background: var(--white); }
+
+  /* ── RATING ── */
+  .rating-wrap { margin-bottom: 8px; }
+  .rating-scale {
+    display: flex; gap: 10px; justify-content: space-between;
+    margin-top: 12px;
+  }
+  .r-btn {
+    flex: 1; aspect-ratio: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 50%; background: var(--white);
+    font-size: 13px; font-weight: 500; color: var(--gray-mid);
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    max-width: 52px;
+  }
+  .r-btn:hover { border-color: var(--rose); color: var(--rose); }
+  .r-btn.selected { background: var(--rose); border-color: var(--rose); color: var(--white); }
+  .rating-ends {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--gray-mid); margin-top: 6px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    width: 100%; padding: 15px;
+    background: var(--teal); color: var(--white);
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: background 0.2s;
+    margin-top: 20px;
+  }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-primary:disabled { background: var(--border); cursor: default; }
+
+  .btn-back {
+    background: none; border: none;
+    font-size: 13px; color: var(--gray-mid);
+    cursor: pointer; margin-top: 16px;
+    text-decoration: underline; display: block;
+    text-align: center; width: 100%;
+  }
+  .btn-back:hover { color: var(--charcoal); }
+
+  /* ── NAME SCREEN ── */
+  .name-label {
+    font-size: 13px; color: var(--gray-mid);
+    margin-bottom: 6px; display: block;
+  }
+  input[type="text"], input[type="email"] {
+    width: 100%; padding: 13px 14px;
+    border: 1px solid var(--border); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    color: var(--charcoal); background: var(--gray-light);
+    outline: none; transition: border-color 0.2s;
+    margin-bottom: 16px;
+  }
+  input:focus { border-color: var(--teal); background: var(--white); }
+
+  /* ── THANK YOU ── */
+  #screen-thanks .card { text-align: center; }
+  .thanks-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+  .thanks-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--charcoal); margin-bottom: 10px;
+  }
+  .thanks-sub { font-size: 14px; color: var(--gray-mid); line-height: 1.7; }
+
+  /* ── SKIP NOTE ── */
+  .skip-note {
+    font-size: 12px; color: var(--gray-mid);
+    text-align: center; margin-top: 10px; line-height: 1.5;
+  }
+
+  /* ── STEP DOTS ── */
+  .step-dots {
+    display: flex; gap: 6px; justify-content: center;
+    margin-top: 20px;
+  }
+  .step-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border); transition: background 0.3s;
+  }
+  .step-dot.done { background: var(--rose); }
+  .step-dot.active { background: var(--teal); width: 18px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ── COVER ── -->
+<div class="screen active" id="screen-cover">
+  <div class="card">
+    <div class="brand-dot">M</div>
+    <p class="cover-eyebrow">Emerge with Maya · Cape Town</p>
+    <h1 class="cover-title">Couple Readiness Guide</h1>
+    <p class="cover-sub">A personal reflection for couples preparing for marriage. Complete this individually — your therapist will guide the conversation together.</p>
+    <div class="pull-quote">
+      <p>"This is not a test. There are no right answers. The goal is honest reflection — so that you begin your marriage with clarity, not assumptions."</p>
+    </div>
+    <button class="btn-primary" onclick="startGuide()">Begin my reflection →</button>
+    <p class="skip-note">Takes about 10–15 minutes · Your answers are confidential</p>
+  </div>
+</div>
+
+<!-- ── NAME + EMAIL ── -->
+<div class="screen" id="screen-name">
+  <div class="card">
+    <p class="cover-eyebrow" style="margin-bottom:16px">Before we begin</p>
+    <h2 class="q-text" style="font-size:20px;margin-bottom:20px">Tell us a little about yourself</h2>
+    <label class="name-label">Your first name</label>
+    <input type="text" id="input-name" placeholder="e.g. Sarah" />
+    <label class="name-label">Your email address</label>
+    <input type="email" id="input-email" placeholder="e.g. sarah@email.com" />
+    <p class="skip-note" style="margin-top:0;margin-bottom:4px">Your answers will be sent privately to Maya before your session.</p>
+    <button class="btn-primary" id="btn-name-next" onclick="submitName()">Continue →</button>
+    <button class="btn-back" onclick="goTo('screen-cover')">← Back</button>
+  </div>
+</div>
+
+<!-- ── QUESTIONS (generated by JS) ── -->
+<div id="questions-container"></div>
+
+<!-- ── SUBMITTING ── -->
+<div class="screen" id="screen-submitting">
+  <div class="card" style="text-align:center">
+    <p style="font-size:15px;color:var(--gray-mid);margin-bottom:8px">Sending your responses…</p>
+    <p style="font-size:13px;color:var(--gray-mid)">Just a moment</p>
+  </div>
+</div>
+
+<!-- ── THANK YOU ── -->
+<div class="screen" id="screen-thanks">
+  <div class="card">
+    <div class="thanks-icon">✓</div>
+    <h2 class="thanks-title">Thank you</h2>
+    <p class="thanks-sub">Your reflections have been sent privately to Maya. She will review them before your session so you can begin your conversation with depth and care.</p>
+    <div style="height:1px;background:var(--border);margin:24px 0"></div>
+    <p style="font-size:13px;color:var(--gray-mid);line-height:1.6"><strong style="color:var(--charcoal)">Emerge with Maya</strong><br>Couples &amp; Pre-Marital Therapy · Cape Town</p>
+  </div>
+</div>
+
+<script>
+const RECIPIENT = "patel.sumaya.13@gmail.com";
+
+const sections = [
+  { num: 1, label: "Communication & conflict" },
+  { num: 2, label: "Finances & future planning" },
+  { num: 3, label: "Family & boundaries" },
+  { num: 4, label: "Values & life vision" },
+  { num: 5, label: "Intimacy & connection" },
+  { num: 6, label: "Self-rating" },
+  { num: 7, label: "One thing" },
+];
+
+const questions = [
+  { section: 1, type: "text", text: "When you feel unheard, what do you typically do?", hint: "Think about your default reaction — do you withdraw, push harder, or something else?" },
+  { section: 1, type: "text", text: "Describe the last disagreement you had with your partner. How was it resolved?", hint: null },
+  { section: 1, type: "text", text: "Do you find it easy to apologise? What does a genuine apology look like to you?", hint: null },
+  { section: 1, type: "text", text: "Are there topics you avoid discussing with your partner? Why?", hint: "Be as honest as you can — these are often the most important ones to explore." },
+
+  { section: 2, type: "text", text: "Will you have joint or separate finances — or both? Have you discussed this explicitly?", hint: null },
+  { section: 2, type: "text", text: "How do you feel about debt — yours, your partner's, or shared debt?", hint: null },
+  { section: 2, type: "text", text: "What are your financial goals for the next 5 years? Do you know your partner's?", hint: null },
+  { section: 2, type: "text", text: "Who manages day-to-day spending in your household currently?", hint: null },
+
+  { section: 3, type: "text", text: "How involved do you expect your family to be in your marriage and decisions?", hint: null },
+  { section: 3, type: "text", text: "Have you and your partner discussed boundaries with in-laws? Are you aligned?", hint: null },
+  { section: 3, type: "text", text: "What did marriage look like in the home you grew up in?", hint: "This shapes your expectations more than you might realise." },
+  { section: 3, type: "text", text: "Do you want children? If so — when, how many, and who is the primary caregiver?", hint: null },
+
+  { section: 4, type: "text", text: "What does a fulfilling life look like to you in 10 years?", hint: null },
+  { section: 4, type: "text", text: "How important is religion or spirituality in your daily life and in raising children?", hint: null },
+  { section: 4, type: "text", text: "What is your relationship with work — is your career central to your identity?", hint: null },
+  { section: 4, type: "text", text: "Where do you want to live long-term? Is this flexible?", hint: null },
+
+  { section: 5, type: "text", text: "How do you typically show love? How do you prefer to receive it?", hint: null },
+  { section: 5, type: "text", text: "What does quality time mean to you — and how much do you need?", hint: null },
+  { section: 5, type: "text", text: "Are there aspects of your emotional or physical needs you find difficult to voice?", hint: "You don't have to go into detail here — just acknowledging them is enough." },
+  { section: 5, type: "text", text: "How do you maintain connection during stressful or busy periods?", hint: null },
+
+  { section: 6, type: "rating", text: "How would you rate your communication as a couple?", hint: "1 = needs significant work · 5 = very strong" },
+  { section: 6, type: "rating", text: "How would you rate the level of trust between you?", hint: "1 = needs significant work · 5 = very strong" },
+  { section: 6, type: "rating", text: "How aligned are you on your shared vision for the future?", hint: "1 = needs significant work · 5 = very strong" },
+  { section: 6, type: "rating", text: "How satisfied are you with the intimacy and connection in your relationship?", hint: "1 = needs significant work · 5 = very strong" },
+
+  { section: 7, type: "text", text: "What is the one thing you most want your partner to understand about you going into this marriage?", hint: null },
+  { section: 7, type: "text", text: "What is the one thing you are most nervous about?", hint: "This is just for Maya — your partner will not see this unless you choose to share it." },
+  { section: 7, type: "text", text: "What does a happy marriage look like to you — in your own words?", hint: null },
+];
+
+const answers = {};
+let userName = "";
+let userEmail = "";
+let currentQ = 0;
+
+function buildQuestions() {
+  const container = document.getElementById("questions-container");
+  let lastSection = null;
+
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "screen";
+    div.id = `screen-q${i}`;
+
+    const sec = sections.find(s => s.num === q.section);
+    const isNewSection = q.section !== lastSection;
+    lastSection = q.section;
+
+    const sectionBadge = isNewSection
+      ? `<div class="section-badge"><div class="badge-num">${sec.num}</div><span class="badge-label">${sec.label}</span></div>`
+      : `<div style="height:4px"></div>`;
+
+    const qNum = i + 1;
+    const total = questions.length;
+
+    let inputHtml = "";
+    if (q.type === "text") {
+      inputHtml = `<textarea id="ans-${i}" placeholder="Your answer…" oninput="checkNext(${i})" rows="5"></textarea>`;
+    } else {
+      inputHtml = `
+        <div class="rating-wrap">
+          <div class="rating-scale">
+            ${[1,2,3,4,5].map(n => `<button class="r-btn" id="r-${i}-${n}" onclick="selectRating(${i},${n})">${n}</button>`).join("")}
+          </div>
+          <div class="rating-ends"><span>Needs work</span><span>Very strong</span></div>
+        </div>`;
+    }
+
+    const hintHtml = q.hint ? `<p class="q-hint">${q.hint}</p>` : "";
+
+    div.innerHTML = `
+      <div class="card">
+        ${sectionBadge}
+        <p class="q-counter">Question ${qNum} of ${total}</p>
+        <p class="q-text">${q.text}</p>
+        ${hintHtml}
+        ${inputHtml}
+        <button class="btn-primary" id="btn-next-${i}" onclick="nextQ(${i})" disabled>
+          ${i < questions.length - 1 ? "Next →" : "Submit my reflections →"}
+        </button>
+        <button class="btn-back" onclick="prevQ(${i})">← Back</button>
+      </div>
+      <div class="step-dots">${buildDots(i)}</div>`;
+
+    container.appendChild(div);
+  });
+}
+
+function buildDots(activeIndex) {
+  return sections.map((s, si) => {
+    const firstQOfSection = questions.findIndex(q => q.section === s.num);
+    const lastQOfSection = questions.map(q => q.section).lastIndexOf(s.num);
+    let cls = "step-dot";
+    if (activeIndex > lastQOfSection) cls += " done";
+    else if (activeIndex >= firstQOfSection) cls += " active";
+    return `<div class="${cls}"></div>`;
+  }).join("");
+}
+
+function updateProgress(step) {
+  const pct = Math.round((step / (questions.length + 2)) * 100);
+  document.getElementById("progress-bar").style.width = pct + "%";
+}
+
+function goTo(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function startGuide() { goTo("screen-name"); updateProgress(0); }
+
+function submitName() {
+  const n = document.getElementById("input-name").value.trim();
+  const e = document.getElementById("input-email").value.trim();
+  if (!n || !e) { alert("Please enter your name and email to continue."); return; }
+  userName = n; userEmail = e;
+  currentQ = 0;
+  goTo("screen-q0");
+  updateProgress(1);
+}
+
+function checkNext(i) {
+  const val = document.getElementById(`ans-${i}`)?.value.trim();
+  document.getElementById(`btn-next-${i}`).disabled = !val;
+}
+
+function selectRating(i, val) {
+  answers[i] = val;
+  [1,2,3,4,5].forEach(n => {
+    document.getElementById(`r-${i}-${n}`)?.classList.toggle("selected", n === val);
+  });
+  document.getElementById(`btn-next-${i}`).disabled = false;
+}
+
+function nextQ(i) {
+  if (questions[i].type === "text") {
+    answers[i] = document.getElementById(`ans-${i}`).value.trim();
+  }
+  if (i < questions.length - 1) {
+    goTo(`screen-q${i + 1}`);
+    updateProgress(i + 2);
+    const next = document.getElementById(`ans-${i+1}`);
+    if (next && next.value.trim()) {
+      document.getElementById(`btn-next-${i+1}`).disabled = false;
+    }
+  } else {
+    submitAnswers();
+  }
+}
+
+function prevQ(i) {
+  if (i === 0) { goTo("screen-name"); return; }
+  goTo(`screen-q${i - 1}`);
+  updateProgress(i);
+}
+
+async function submitAnswers() {
+  goTo("screen-submitting");
+  updateProgress(questions.length + 1);
+
+  let body = `Couple Readiness Guide — Emerge with Maya\n`;
+  body += `Submitted by: ${userName} (${userEmail})\n`;
+  body += `Date: ${new Date().toLocaleDateString("en-ZA", {day:"numeric",month:"long",year:"numeric"})}\n`;
+  body += `${"─".repeat(50)}\n\n`;
+
+  let lastSection = null;
+  questions.forEach((q, i) => {
+    if (q.section !== lastSection) {
+      const sec = sections.find(s => s.num === q.section);
+      body += `\n${"═".repeat(40)}\n${sec.num}. ${sec.label.toUpperCase()}\n${"═".repeat(40)}\n\n`;
+      lastSection = q.section;
+    }
+    const ans = answers[i] !== undefined ? answers[i] : "(skipped)";
+    body += `Q: ${q.text}\nA: ${ans}\n\n`;
+  });
+
+  const formData = new FormData();
+  formData.append("_to", RECIPIENT);
+  formData.append("_subject", `Couple Readiness Guide — ${userName}`);
+  formData.append("_replyto", userEmail);
+  formData.append("message", body);
+
+  try {
+    await fetch("https://formspree.io/f/xnndojpd", {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: JSON.stringify({
+        name: userName,
+        email: userEmail,
+        subject: `Couple Readiness Guide — ${userName}`,
+        message: body
+      })
+    });
+  } catch(e) {}
+
+  goTo("screen-thanks");
+  updateProgress(questions.length + 2);
+}
+
+buildQuestions();
+</script>
+</body>
+</html>
